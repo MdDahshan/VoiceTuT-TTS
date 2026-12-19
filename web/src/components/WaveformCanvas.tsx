@@ -97,12 +97,8 @@ export function WaveformCanvas({ busy }: WaveformCanvasProps) {
       const isPlayed = activeIdx >= 0 && i < activeIdx;
 
       if (isPeakHighlight) {
-        // Warm amber / orange highlighted bar (exact match to reference!)
-        const grad = ctx.createLinearGradient(0, y, 0, y + bh);
-        grad.addColorStop(0, "rgba(254, 240, 138, 0.96)");
-        grad.addColorStop(0.55, "rgba(251, 146, 60, 0.9)");
-        grad.addColorStop(1, "rgba(234, 88, 12, 0.45)");
-        ctx.fillStyle = grad;
+        // Warm amber / orange highlighted bar (solid fill + inner hatch, no gradient)
+        ctx.fillStyle = "rgba(251, 146, 60, 0.82)";
         ctx.beginPath();
         ctx.roundRect(x, y, barW, bh, radius);
         ctx.fill();
@@ -124,26 +120,21 @@ export function WaveformCanvas({ busy }: WaveformCanvasProps) {
           dpr,
         );
 
-        // Glowing floating amber dot above bar
+        // Solid amber indicator dot above bar
         const dotX = x + barW / 2;
         const dotY = Math.max(7 * dpr, y - 9 * dpr);
-        const halo = ctx.createRadialGradient(dotX, dotY, 1 * dpr, dotX, dotY, 7 * dpr);
-        halo.addColorStop(0, "rgba(255, 255, 255, 1)");
-        halo.addColorStop(0.45, "rgba(251, 146, 60, 0.9)");
-        halo.addColorStop(1, "rgba(251, 146, 60, 0)");
-        ctx.fillStyle = halo;
+        ctx.fillStyle = "#FB923C";
         ctx.beginPath();
-        ctx.arc(dotX, dotY, 7 * dpr, 0, Math.PI * 2);
+        ctx.arc(dotX, dotY, 4.5 * dpr, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath();
+        ctx.arc(dotX, dotY, 2 * dpr, 0, Math.PI * 2);
         ctx.fill();
       } else {
-        // Lime / mint-green frosted glass bars
-        const alphaTop = isPlayed || busy ? 0.9 : st.mode === "empty" ? 0.28 : 0.42;
-        const alphaBot = isPlayed || busy ? 0.25 : st.mode === "empty" ? 0.06 : 0.1;
-        const grad = ctx.createLinearGradient(0, y, 0, y + bh);
-        grad.addColorStop(0, `rgba(217, 249, 157, ${alphaTop})`);
-        grad.addColorStop(0.5, `rgba(74, 222, 128, ${alphaTop * 0.85})`);
-        grad.addColorStop(1, `rgba(21, 128, 61, ${alphaBot})`);
-        ctx.fillStyle = grad;
+        // Lime / mint-green frosted glass bars (solid fill + inner hatch, no gradient)
+        const alpha = isPlayed || busy ? 0.72 : st.mode === "empty" ? 0.2 : 0.34;
+        ctx.fillStyle = `rgba(132, 204, 22, ${alpha})`;
         ctx.beginPath();
         ctx.roundRect(x, y, barW, bh, radius);
         ctx.fill();
