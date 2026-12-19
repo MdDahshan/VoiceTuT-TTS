@@ -1,9 +1,10 @@
-import { DEFAULT_PARAMS, type Params } from "./components/Settings";
+import type { Speaker } from "./api";
+import { DEFAULT_PARAMS, type SynthParams } from "./types";
 
 export const DEFAULT_SCRIPT =
   "النهارده الجو حلو أوي في إسكندرية، يلا نطلع نتمشى شوية على الكورنيش ونشرب قهوة سوا.";
 
-export const DEFAULT_SPEAKERS = [
+export const DEFAULT_SPEAKERS: Speaker[] = [
   { speaker_id: "Mohammed", speaker_name: "Mohammed", arabic_name: "محمد", gender: "male", tags: ["طبيعي", "سرد"], reference_text: "", audio_url: "voices/Mohammed" },
   { speaker_id: "Ahmed", speaker_name: "Ahmed", arabic_name: "أحمد", gender: "male", tags: ["شبابي", "حماسي"], reference_text: "", audio_url: "voices/Ahmed" },
   { speaker_id: "Mariam", speaker_name: "Mariam", arabic_name: "مريم", gender: "female", tags: ["هادئ", "واضح"], reference_text: "", audio_url: "voices/Mariam" },
@@ -25,7 +26,7 @@ export const DEFAULT_SPEAKERS = [
   { speaker_id: "Yara", speaker_name: "Yara", arabic_name: "يارا", gender: "female", tags: ["شابة", "حيوية"], reference_text: "", audio_url: "voices/Yara" },
 ];
 
-export function loadParams(): Params {
+export function loadParams(): SynthParams {
   try {
     const p = JSON.parse(localStorage.getItem("voicetut-params") || "null");
     if (p && typeof p.numStep === "number") return { ...DEFAULT_PARAMS, ...p };
