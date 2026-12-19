@@ -362,57 +362,56 @@ export function StudioTab({
             </div>
 
             <div className="param-list">
-              <div className="param-item">
-                <div className="param-head">
-                  <span className="param-label">Speed</span>
-                  <span className="param-val">{params.speed.toFixed(2)}x</span>
-                </div>
-                <input
-                  type="range"
-                  className="obsidian-slider"
-                  min={0.5}
-                  max={2.0}
-                  step={0.05}
-                  value={params.speed}
-                  onChange={(e) => onChangeParams({ ...params, speed: parseFloat(e.target.value) })}
-                />
-              </div>
-
-              <div className="param-item">
-                <div className="param-head">
-                  <span className="param-label">Quality Steps</span>
-                  <span className="param-val">{params.numStep}</span>
-                </div>
-                <input
-                  type="range"
-                  className="obsidian-slider"
-                  min={8}
-                  max={64}
-                  step={2}
-                  value={params.numStep}
-                  onChange={(e) =>
-                    onChangeParams({ ...params, numStep: parseInt(e.target.value, 10) })
-                  }
-                />
-              </div>
-
-              <div className="param-item">
-                <div className="param-head">
-                  <span className="param-label">Guidance Scale</span>
-                  <span className="param-val">{params.guidance.toFixed(1)}</span>
-                </div>
-                <input
-                  type="range"
-                  className="obsidian-slider"
-                  min={0.0}
-                  max={6.0}
-                  step={0.1}
-                  value={params.guidance}
-                  onChange={(e) =>
-                    onChangeParams({ ...params, guidance: parseFloat(e.target.value) })
-                  }
-                />
-              </div>
+              {[
+                {
+                  label: "Speed",
+                  min: 0.5,
+                  max: 2.0,
+                  step: 0.05,
+                  value: params.speed,
+                  display: `${params.speed.toFixed(2)}x`,
+                  onChange: (v: number) => onChangeParams({ ...params, speed: v }),
+                },
+                {
+                  label: "Quality Steps",
+                  min: 8,
+                  max: 64,
+                  step: 2,
+                  value: params.numStep,
+                  display: `${params.numStep}`,
+                  onChange: (v: number) => onChangeParams({ ...params, numStep: Math.round(v) }),
+                },
+                {
+                  label: "Guidance Scale",
+                  min: 0.0,
+                  max: 6.0,
+                  step: 0.1,
+                  value: params.guidance,
+                  display: params.guidance.toFixed(1),
+                  onChange: (v: number) => onChangeParams({ ...params, guidance: v }),
+                },
+              ].map((s) => {
+                const pct = Math.max(0, Math.min(100, ((s.value - s.min) / (s.max - s.min)) * 100));
+                return (
+                  <div key={s.label} className="capsule-slider">
+                    <div className="capsule-slider-fill" style={{ width: `${pct}%` }} />
+                    <div className="capsule-slider-content">
+                      <span className="capsule-slider-label">{s.label}</span>
+                      <span className="capsule-slider-val">{s.display}</span>
+                    </div>
+                    <input
+                      type="range"
+                      className="capsule-slider-input"
+                      min={s.min}
+                      max={s.max}
+                      step={s.step}
+                      value={s.value}
+                      aria-label={s.label}
+                      onChange={(e) => s.onChange(parseFloat(e.target.value))}
+                    />
+                  </div>
+                );
+              })}
 
               <div className="toggle-row">
                 <div>
@@ -511,11 +510,11 @@ export function StudioTab({
                 const lit = idx < activeSegments;
                 const color = lit
                   ? idx === activeSegments - 1
-                    ? "#FB923C"
+                    ? "#FFFFFF"
                     : idx > totalSegments * 0.55
-                      ? "#4ADE80"
-                      : "#BEF264"
-                  : "rgba(255, 255, 255, 0.1)";
+                      ? "#A1A1AA"
+                      : "#E4E4E7"
+                  : "rgba(255, 255, 255, 0.12)";
                 return (
                   <line
                     key={idx}

@@ -145,41 +145,38 @@ export function CloneTab({
             <div style={{ fontSize: 12, color: "var(--text-muted)", marginTop: 4 }}>
               Supports WAV, MP3, M4A, OGG · Automatically trimmed to 15s mono 24 kHz
             </div>
+          </div>
 
-            <div className="clone-actions" onClick={(e) => e.stopPropagation()}>
+          <div className="clone-actions">
+            <button
+              type="button"
+              className="clone-btn clone-btn-primary"
+              onClick={() => fileRef.current?.click()}
+              disabled={recording}
+            >
+              <Upload size={15} />
+              <span>Choose File</span>
+            </button>
+
+            {recording ? (
               <button
                 type="button"
-                className="subtle-btn"
-                style={{ height: 34, padding: "0 14px" }}
-                onClick={() => fileRef.current?.click()}
-                disabled={recording}
+                className="clone-btn clone-btn-recording"
+                onClick={() => recStopRef.current?.()}
               >
-                <Upload size={13} />
-                <span>Choose File</span>
+                <Square size={13} fill="currentColor" />
+                <span className="mono">Stop ({recSecs}s / {MAX_REC_SECONDS}s)</span>
               </button>
-
-              {recording ? (
-                <button
-                  type="button"
-                  className="cta-coral"
-                  style={{ height: 34, padding: "0 14px", fontSize: 12 }}
-                  onClick={() => recStopRef.current?.()}
-                >
-                  <Square size={12} fill="currentColor" />
-                  <span className="mono">Stop ({recSecs}s / {MAX_REC_SECONDS}s)</span>
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  className="subtle-btn"
-                  style={{ height: 34, padding: "0 14px" }}
-                  onClick={() => void startRecording()}
-                >
-                  <Mic size={13} color="var(--coral)" />
-                  <span>Record Mic</span>
-                </button>
-              )}
-            </div>
+            ) : (
+              <button
+                type="button"
+                className="clone-btn clone-btn-record"
+                onClick={() => void startRecording()}
+              >
+                <Mic size={15} />
+                <span>Record Mic</span>
+              </button>
+            )}
           </div>
 
           {clip && (
@@ -244,37 +241,51 @@ export function CloneTab({
         <section className="bento-card span-6">
           <div className="card-head">
             <div className="card-title">
-              <span>Reference Transcript (Optional)</span>
+              <span>Reference Transcript</span>
+              <span className="mono" style={{ fontSize: 11, color: "var(--text-muted)" }}>
+                {refText.length > 0 ? `${refText.length} chars` : "Optional"}
+              </span>
             </div>
-            <span className="badge-violet">Auto-ASR if blank</span>
+            <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+              {refText.length > 0 && (
+                <button
+                  type="button"
+                  className="subtle-btn"
+                  onClick={() => onRefTextChange("")}
+                  title="Clear transcript"
+                >
+                  <Trash2 size={12} />
+                  <span>Clear</span>
+                </button>
+              )}
+              <span className="badge-violet">Auto-ASR if blank</span>
+            </div>
           </div>
 
           <textarea
             className="script-textarea"
             dir="rtl"
-            style={{ minHeight: 150 }}
+            style={{ minHeight: 185 }}
             value={refText}
             onChange={(e) => onRefTextChange(e.target.value)}
-            placeholder="اكتب الكلام اللي اتقال في الملف الصوتي (اختياري — لو سبته فاضي الموديل هيتعرف عليه تلقائياً)"
+            placeholder="اكتب الكلام اللي اتقال في الملف الصوتي هنا (اختياري — لو سبته فاضي الموديل هيتعرف عليه تلقائياً)."
           />
 
           <div
             style={{
-              marginTop: 12,
-              padding: "10px 0 0",
-              borderTop: "1px solid var(--glass-border)",
-              fontSize: 12,
+              marginTop: 10,
+              fontSize: 11.5,
               color: "var(--text-muted)",
               lineHeight: 1.5,
             }}
           >
-            Best results come from 5–12 seconds of clean, noise-free speech in a consistent tone.
+            Best results: 5–12s of clean speech with minimal background noise.
           </div>
 
-          <div style={{ marginTop: 16, display: "flex", justifyContent: "flex-end" }}>
+          <div style={{ marginTop: 14 }}>
             <button
               type="button"
-              className="cta-violet"
+              className="clone-btn clone-btn-primary"
               disabled={!clip}
               onClick={onActivateAndOpenStudio}
             >

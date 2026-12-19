@@ -97,13 +97,13 @@ export function WaveformCanvas({ busy }: WaveformCanvasProps) {
       const isPlayed = activeIdx >= 0 && i < activeIdx;
 
       if (isPeakHighlight) {
-        // Warm amber / orange highlighted bar (solid fill + inner hatch, no gradient)
-        ctx.fillStyle = "rgba(251, 146, 60, 0.82)";
+        // Active peak bar (crisp solid white + inner diagonal hatch)
+        ctx.fillStyle = "rgba(255, 255, 255, 0.88)";
         ctx.beginPath();
         ctx.roundRect(x, y, barW, bh, radius);
         ctx.fill();
 
-        ctx.strokeStyle = "rgba(254, 240, 138, 0.75)";
+        ctx.strokeStyle = "#FFFFFF";
         ctx.lineWidth = 1.2 * dpr;
         ctx.stroke();
 
@@ -116,32 +116,28 @@ export function WaveformCanvas({ busy }: WaveformCanvasProps) {
           barW - 4 * dpr,
           hatchH - 2 * dpr,
           radius * 0.75,
-          "rgba(255, 255, 255, 0.42)",
+          "rgba(0, 0, 0, 0.35)",
           dpr,
         );
 
-        // Solid amber indicator dot above bar
+        // Crisp white indicator dot above bar
         const dotX = x + barW / 2;
         const dotY = Math.max(7 * dpr, y - 9 * dpr);
-        ctx.fillStyle = "#FB923C";
-        ctx.beginPath();
-        ctx.arc(dotX, dotY, 4.5 * dpr, 0, Math.PI * 2);
-        ctx.fill();
         ctx.fillStyle = "#FFFFFF";
         ctx.beginPath();
-        ctx.arc(dotX, dotY, 2 * dpr, 0, Math.PI * 2);
+        ctx.arc(dotX, dotY, 4 * dpr, 0, Math.PI * 2);
         ctx.fill();
       } else {
-        // Lime / mint-green frosted glass bars (solid fill + inner hatch, no gradient)
-        const alpha = isPlayed || busy ? 0.72 : st.mode === "empty" ? 0.2 : 0.34;
-        ctx.fillStyle = `rgba(132, 204, 22, ${alpha})`;
+        // Monochrome frosted white/gray bars
+        const alpha = isPlayed || busy ? 0.52 : st.mode === "empty" ? 0.16 : 0.28;
+        ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
         ctx.beginPath();
         ctx.roundRect(x, y, barW, bh, radius);
         ctx.fill();
 
         ctx.strokeStyle = isPlayed || busy
-          ? "rgba(190, 242, 100, 0.45)"
-          : "rgba(134, 239, 172, 0.16)";
+          ? "rgba(255, 255, 255, 0.45)"
+          : "rgba(255, 255, 255, 0.14)";
         ctx.lineWidth = 1 * dpr;
         ctx.stroke();
 
@@ -156,7 +152,7 @@ export function WaveformCanvas({ busy }: WaveformCanvasProps) {
             hatchH - 2 * dpr,
             radius * 0.75,
             isPlayed || busy
-              ? "rgba(255, 255, 255, 0.3)"
+              ? "rgba(255, 255, 255, 0.26)"
               : "rgba(255, 255, 255, 0.1)",
             dpr,
           );
