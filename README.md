@@ -12,7 +12,7 @@
 [![PyPI](https://img.shields.io/pypi/v/voicetut-tts?color=blue&label=PyPI)](https://pypi.org/project/voicetut-tts/)
 [![Base](https://img.shields.io/badge/Base-OmniVoice-purple)](https://github.com/k2-fsa/OmniVoice)
 [![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MohammedAly22/VoiceTuT-TTS/blob/main/examples/01_quickstart.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MdDahshan/VoiceTuT-TTS/blob/main/examples/03_web_ui.ipynb)
 
 </div>
 
@@ -70,7 +70,7 @@ pip install "voicetut-tts[web]"
 
 **Option B — from source**
 ```bash
-git clone https://github.com/MohammedAly22/VoiceTuT-TTS.git
+git clone https://github.com/MdDahshan/VoiceTuT-TTS.git
 cd VoiceTuT-TTS
 conda create -n voicetut python=3.10 -y && conda activate voicetut
 pip install torch --index-url https://download.pytorch.org/whl/cu121
@@ -169,10 +169,10 @@ Behind the UI, the server exposes a small Gradio API (`info`, `normalize`, `synt
 
 | Notebook | Description | |
 |---|---|---|
-| [01_quickstart.ipynb](examples/01_quickstart.ipynb) | Install, load, synthesize with a built-in voice | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MohammedAly22/VoiceTuT-TTS/blob/main/examples/01_quickstart.ipynb) |
-| [02_voice_cloning.ipynb](examples/02_voice_cloning.ipynb) | Zero-shot cloning, normalization & diacritics | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MohammedAly22/VoiceTuT-TTS/blob/main/examples/02_voice_cloning.ipynb) |
-| [03_web_ui.ipynb](examples/03_web_ui.ipynb) | Launch the web UI from Colab | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MohammedAly22/VoiceTuT-TTS/blob/main/examples/03_web_ui.ipynb) |
-| [04_evaluation.ipynb](examples/04_evaluation.ipynb) | Measure RTF, TTFA, VRAM, WER, similarity, UTMOS | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MohammedAly22/VoiceTuT-TTS/blob/main/examples/04_evaluation.ipynb) |
+| [03_web_ui.ipynb](examples/03_web_ui.ipynb) | One-click auto-install & launch the Dark Studio Web UI | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MdDahshan/VoiceTuT-TTS/blob/main/examples/03_web_ui.ipynb) |
+| [01_quickstart.ipynb](examples/01_quickstart.ipynb) | Install, load, synthesize with a built-in voice | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MdDahshan/VoiceTuT-TTS/blob/main/examples/01_quickstart.ipynb) |
+| [02_voice_cloning.ipynb](examples/02_voice_cloning.ipynb) | Zero-shot cloning, normalization & diacritics | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MdDahshan/VoiceTuT-TTS/blob/main/examples/02_voice_cloning.ipynb) |
+| [04_evaluation.ipynb](examples/04_evaluation.ipynb) | Measure RTF, TTFA, VRAM, WER, similarity, UTMOS | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MdDahshan/VoiceTuT-TTS/blob/main/examples/04_evaluation.ipynb) |
 
 ## 🔗 Links
 

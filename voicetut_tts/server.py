@@ -432,7 +432,7 @@ def install_ui_routes(app) -> None:
 
 
 def launch(host: str = "0.0.0.0", port: Optional[int] = None, model: Optional[str] = None,
-           mock: Optional[bool] = None, block: bool = True):
+           mock: Optional[bool] = None, block: bool = True, share: bool = False):
     """Serve the UI + API with ``demo.launch()``.
 
     Launching through Gradio (rather than mounting it in another server) is required on
@@ -442,13 +442,17 @@ def launch(host: str = "0.0.0.0", port: Optional[int] = None, model: Optional[st
         load_tts(model, mock)
     demo = build_api()
     kwargs = dict(prevent_thread_lock=True, allowed_paths=[_OUT_DIR], ssr_mode=False,
-                  share=False, inbrowser=False, quiet=True, show_error=True)
+                  share=share, inbrowser=False, quiet=True, show_error=True)
     if not os.environ.get("SPACE_ID"):           # on Spaces, host/port come from the environment
         kwargs.update(server_name=host,
                       server_port=port or int(os.environ.get("VOICETUT_PORT") or os.environ.get("OMNICLEO_PORT") or 7860))
-    app, local_url, _ = demo.launch(**kwargs)
+    app, local_url, share_url = demo.launch(**kwargs)
     install_ui_routes(app)
+    if share_url:
+        demo.share_url = share_url
     print(f"VoiceTut-TTS UI  ->  {local_url}")
+    if share_url:
+        print(f"VoiceTut-TTS Public UI  ->  {share_url}")
     if block:
         demo.block_thread()
     return demo

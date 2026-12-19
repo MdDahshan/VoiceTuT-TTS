@@ -336,7 +336,7 @@ export function LeftNav({
               <button
                 type="button"
                 className="figma-sidebar-utility-btn"
-                onClick={() => window.open("https://github.com/sha-2026/VoiceTuT-TTS", "_blank")}
+                onClick={() => window.open("https://github.com/MdDahshan/VoiceTuT-TTS", "_blank")}
                 title="Documentation & Model Card"
                 aria-label="Docs"
               >

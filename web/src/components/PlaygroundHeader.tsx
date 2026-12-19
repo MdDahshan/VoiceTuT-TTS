@@ -85,7 +85,7 @@ export function PlaygroundHeader({
         <button
           type="button"
           className="figma-topbar-action-btn"
-          onClick={() => window.open("https://github.com/sha-2026/VoiceTuT-TTS", "_blank")}
+          onClick={() => window.open("https://github.com/MdDahshan/VoiceTuT-TTS", "_blank")}
           title="Documentation & Model Card"
           aria-label="Documentation"
         >

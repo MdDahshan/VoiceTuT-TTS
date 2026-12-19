@@ -34,7 +34,7 @@ export function Header({
           </span>
           <a
             className="icon-btn"
-            href="https://github.com/MohammedAly22/VoiceTuT-TTS"
+            href="https://github.com/MdDahshan/VoiceTuT-TTS"
             target="_blank"
             rel="noopener"
             title="GitHub"

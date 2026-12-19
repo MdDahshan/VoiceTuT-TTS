@@ -34,9 +34,9 @@ web = ["gradio>=5.16.1,<6", "uvicorn"]
 dev = ["pytest"]
 
 [project.urls]
-Homepage = "https://github.com/MohammedAly22/voicetut-tts"
+Homepage = "https://github.com/MdDahshan/VoiceTuT-TTS"
 Model = "https://huggingface.co/MohammedAly22/voicetut-tts"
-Repository = "https://github.com/MohammedAly22/voicetut-tts"
+Repository = "https://github.com/MdDahshan/VoiceTuT-TTS"
 
 [project.scripts]
 voicetut = "voicetut_tts.cli:main"
